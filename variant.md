@@ -6,7 +6,7 @@ prog :
 #include <string>
 #include <toolsbox/variant.hpp>
 
-struct visitor1
+struct visitor
 {
   void operator()(const int&)
   {
@@ -18,20 +18,6 @@ struct visitor1
     std::cout << "it is string :(" << std::endl;
   }
 };
-
-struct visitor2
-{
-  std::string operator()(const int&)
-  {
-    return "always :)";
-  }
-  
-  std::string operator()(const std::string&)
-  {
-    return ":(";
-  }
-};
-
 
 int main()
 {
@@ -46,10 +32,7 @@ int main()
   }
   
   // with visitor
-  v.apply_visitor(visitor1());
-  
-  // with visitor and return value
-  std::cout << v.apply_visitor(visitor2()) << std::endl;
+  v.apply_visitor(visitor());
   
   return 0;
 }
