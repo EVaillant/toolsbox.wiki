@@ -9,7 +9,7 @@ prog :
 int main()
 {
   std::vector<int>         input1 = {2, 6, 9};
-  std::vector<std::string> input2 = {"trac", "blo", bla"};
+  std::vector<std::string> input2 = {"trac", "blo", "bla"};
 
   for(auto& e : toolsbox::make_zip(input1, input2))
   {
