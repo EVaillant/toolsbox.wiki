@@ -43,5 +43,4 @@ out :
 it is int :)
 5 5
 it is always int :)
-always :)
 ```
