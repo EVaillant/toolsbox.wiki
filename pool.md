@@ -19,10 +19,9 @@ int main()
 
   return 0;
 }
-
 ```
 
-# interface
+# Interface
 ```c++
 namespace toolsbox
 {
@@ -43,3 +42,6 @@ namespace toolsbox
   }
 }
 ```
+
+# Links
+* [benchmark](https://github.com/EVaillant/toolsbox/wiki/pool_benchmark)
