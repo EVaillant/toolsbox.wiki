@@ -23,9 +23,7 @@ The communication between producer and consumer is done via queue.
 
 * linux
 * g++
-* processor :
-** model _Intel(R) Xeon(R) CPU E5-2667 v2 @ 3.30GHz_
-** how many core ? 16
+* processor model _Intel(R) Xeon(R) CPU E5-2667 v2 @ 3.30GHz_ with 16 core
 
 # Links
 [source] (../blob/master/tests/perf_object_pool_01.cc)
