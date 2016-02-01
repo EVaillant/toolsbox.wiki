@@ -106,7 +106,58 @@ memory free :
  1 | 30|           0 |          89 | 0
 
 ## segment tree
+
+global :
+
+ N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+---|---|----------------------|---------------------|----------------------|--------------------
+30 | 1 |               100000 |               10240 |                 4108 | 5153856
+15 | 15|               100000 |               10240 |                 2285 | 4160
+ 1 | 30|               100000 |               10240 |                 1970 | 64
+
+memory allocation :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |       12726 | 23
+15 | 15|           0 |         657 | 0
+ 1 | 30|           0 |        1307 | 0
+
+memory free :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |         667 | 0
+15 | 15|           0 |         840 | 0
+ 1 | 30|           0 |        1307 | 0
+
 ## segment tree (v2)
+
+
+global :
+
+ N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+---|---|----------------------|---------------------|----------------------|--------------------
+30 | 1 |               100000 |               10240 |                 3879 | 309696
+15 | 15|               100000 |               10240 |                 2269 | 2880
+ 1 | 30|               100000 |               10240 |                 2011 | 64
+
+memory allocation :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |       14984 | 14
+15 | 15|           0 |         554 | 1
+ 1 | 30|           0 |        1099 | 0
+
+memory free :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |        3611 | 0
+15 | 15|           0 |         611 | 0
+ 1 | 30|           0 |        1099 | 0
+
 # Conclusion
 # Links
 [source] (../blob/master/tests/perf_object_pool_01.cc)
