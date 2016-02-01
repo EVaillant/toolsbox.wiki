@@ -24,6 +24,7 @@ The communication between producer and consumer is done via queue.
 * linux (Red Hat 6.7)
 * g++ (4.8.2-15)
 * 2 processors (_Intel(R) Xeon(R) CPU E5-2667 v2 @ 3.30GHz_) 8 cores
+* 32 Go memory
 
 # Implementation
 ## none
