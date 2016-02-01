@@ -30,11 +30,11 @@ The communication between producer and consumer is done via queue.
 
 global :
 
- N | M | Nb Item by Producer | Sizeof item (octet) | Time to process (Ms) | sizeof pool (octet)
----|---|---------------------|---------------------|----------------------|--------------------
-30 | 1 |              100000 |               10240 |                40601 | 0
-15 | 15|              100000 |               10240 |                3402  | 0
- 1 | 30|              100000 |               10240 |                2029  | 0
+ N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+---|---|----------------------|---------------------|----------------------|--------------------
+30 | 1 |               100000 |               10240 |                40601 | 0
+15 | 15|               100000 |               10240 |                3402  | 0
+ 1 | 30|               100000 |               10240 |                2029  | 0
 
 memory allocation :
 
@@ -54,7 +54,57 @@ memory free :
 
  
 ## mutex + list
+
+global :
+
+ N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+---|---|----------------------|---------------------|----------------------|--------------------
+30 | 1 |               100000 |               10240 |                34768 | 2636101
+15 | 15|               100000 |               10240 |                 2737 | 284
+ 1 | 30|               100000 |               10240 |                 2058 | 13
+
+memory allocation :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |       16841 | 332
+15 | 15|           0 |       14559 | 13
+ 1 | 30|           0 |       22725 | 4
+
+memory free :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |       11659 | 11
+15 | 15|           0 |       11843 | 11
+ 1 | 30|           0 |        1615 | 5
+
 ## segment linear
+
+global :
+
+ N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+---|---|----------------------|---------------------|----------------------|--------------------
+30 | 1 |               100000 |               10240 |                 6607 | 50368
+15 | 15|               100000 |               10240 |                 2332 | 2176
+ 1 | 30|               100000 |               10240 |                 1905 | 64
+
+memory allocation :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |       12125 | 33
+15 | 15|           0 |         656 | 1
+ 1 | 30|           0 |        2955 | 0
+
+memory free :
+
+ N | M | Min (micro) | Max (micro) | Avg (Micro)
+---|---|-------------|-------------|------------
+30 | 1 |           0 |          16 | 0
+15 | 15|           0 |         840 | 0
+ 1 | 30|           0 |          89 | 0
+
 ## segment tree
 ## segment tree (v2)
 # Conclusion
