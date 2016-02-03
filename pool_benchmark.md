@@ -27,9 +27,22 @@ The communication between producer and consumer is done via queue.
 * 32 Go memory
 
 # Implementation
-## none
 
-global :
+* none : acquire call new and when object is not need it is destroyed  
+* mutex + list : a list of free objects is created protected by a mutex
+
+  * acquire need to lock mutex and check list if there is no available item, a new item is created
+  * release need to lock mutex and add item in the list
+
+* segment linear
+* segment tree
+* segment tree (v2)
+
+# Result by implementation 
+
+* none
+
+  **global**
 
  N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
 ---|---|----------------------|---------------------|----------------------|--------------------
@@ -37,7 +50,7 @@ global :
 15 | 15|               100000 |               10240 |                3402  | 0
  1 | 30|               100000 |               10240 |                2029  | 0
 
-memory allocation :
+  **memory allocation**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -45,7 +58,7 @@ memory allocation :
 15 | 15|           0 |      172928 | 3
  1 | 30|           0 |        2036 | 2
 
-memory free :
+  **memory free**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -54,9 +67,9 @@ memory free :
  1 | 30|           0 |        2036 | 2
 
  
-## mutex + list
+* mutex + list
 
-global :
+  **global**
 
  N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
 ---|---|----------------------|---------------------|----------------------|--------------------
@@ -64,7 +77,7 @@ global :
 15 | 15|               100000 |               10240 |                 2737 | 284
  1 | 30|               100000 |               10240 |                 2058 | 13
 
-memory allocation :
+  **memory allocation**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -72,7 +85,7 @@ memory allocation :
 15 | 15|           0 |       14559 | 13
  1 | 30|           0 |       22725 | 4
 
-memory free :
+  **memory free**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -80,9 +93,9 @@ memory free :
 15 | 15|           0 |       11843 | 11
  1 | 30|           0 |        1615 | 5
 
-## segment linear
+* segment linear
 
-global :
+  **global**
 
  N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
 ---|---|----------------------|---------------------|----------------------|--------------------
@@ -90,7 +103,7 @@ global :
 15 | 15|               100000 |               10240 |                 2332 | 2176
  1 | 30|               100000 |               10240 |                 1905 | 64
 
-memory allocation :
+  **memory allocation**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -98,7 +111,7 @@ memory allocation :
 15 | 15|           0 |         656 | 1
  1 | 30|           0 |        2955 | 0
 
-memory free :
+  **memory free**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -106,9 +119,9 @@ memory free :
 15 | 15|           0 |         840 | 0
  1 | 30|           0 |          89 | 0
 
-## segment tree
+* segment tree
 
-global :
+  **global**
 
  N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
 ---|---|----------------------|---------------------|----------------------|--------------------
@@ -116,7 +129,7 @@ global :
 15 | 15|               100000 |               10240 |                 2285 | 4160
  1 | 30|               100000 |               10240 |                 1970 | 64
 
-memory allocation :
+  **memory allocation**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -124,7 +137,7 @@ memory allocation :
 15 | 15|           0 |         657 | 0
  1 | 30|           0 |        1307 | 0
 
-memory free :
+  **memory free**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -132,10 +145,10 @@ memory free :
 15 | 15|           0 |         840 | 0
  1 | 30|           0 |        1307 | 0
 
-## segment tree (v2)
+* segment tree (v2)
 
 
-global :
+  **global**
 
  N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
 ---|---|----------------------|---------------------|----------------------|--------------------
@@ -143,7 +156,7 @@ global :
 15 | 15|               100000 |               10240 |                 2269 | 2880
  1 | 30|               100000 |               10240 |                 2011 | 64
 
-memory allocation :
+ **memory allocation**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
@@ -151,13 +164,18 @@ memory allocation :
 15 | 15|           0 |         554 | 1
  1 | 30|           0 |        1099 | 0
 
-memory free :
+ **memory free**
 
  N | M | Min (micro) | Max (micro) | Avg (Micro)
 ---|---|-------------|-------------|------------
 30 | 1 |           0 |        3611 | 0
 15 | 15|           0 |         611 | 0
  1 | 30|           0 |        1099 | 0
+
+# Comparaison
+
+# memory allocation
+# memory free
 
 # Conclusion
 # Links
