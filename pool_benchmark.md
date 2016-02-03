@@ -34,9 +34,58 @@ The communication between producer and consumer is done via queue.
   * acquire need to lock mutex and check list if there is no available item, a new item is created
   * release need to lock mutex and add item in the list
 
-* segment linear
-* segment tree
-* segment tree (v2)
+  ```c++
+  ptr acquire( ARGS ... args)
+  {
+     lock_guard guard(mutex_);    
+     if(free_item.empty())
+     {
+       return get_free_item_(args...);
+     }
+     else
+     {
+       return create_new_item_(args...);
+     }
+  }
+  ```
+
+* segment linear : it is a one way chain list of segment. A segment is a simple memory pool but each memory block are always same size return nullptr if allocation is not possible. If allocate is not possible, create next segment if not exist and continue on the next segment 
+
+  ```c++
+  struct node
+  {
+    segment segment_;
+    node*   next_;
+  };
+
+  node root_
+
+  ptr acquire( ARGS ... args)
+  {
+    return acquire_(root_, args...);
+  }
+
+  ptr acquire_(node &n, ARGS ... args)
+  {
+    void* data = n.segment_.acquire();
+    if(data)
+    {
+      return create_ptr_(data, args...);
+    }
+    else
+    {
+      if(!n.next_)
+      {
+        n.next_ = new node();
+      }
+      return acquire_(*n.next_, args...);
+    }    
+  }
+  ```
+  
+  _segment linear_ is full lockfree (acquire / release) and support multi acquire and release in same time.
+ 
+* segment tree (old and v2)
 
 # Result by implementation 
 
@@ -93,7 +142,7 @@ The communication between producer and consumer is done via queue.
 15 | 15|           0 |       11843 | 11
  1 | 30|           0 |        1615 | 5
 
-* segment linear
+* segment linear (old)
 
   **global**
 
