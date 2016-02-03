@@ -289,7 +289,7 @@ The communication between producer and consumer is done via queue.
 15 | 15|           0 |       11843 | 11
  1 | 30|           0 |        1615 | 5
 
-* segment linear (old)
+* segment linear
 
   **global**
 
@@ -315,7 +315,7 @@ The communication between producer and consumer is done via queue.
 15 | 15|           0 |         840 | 0
  1 | 30|           0 |          89 | 0
 
-* segment tree
+* segment tree (old)
 
   **global**
 
