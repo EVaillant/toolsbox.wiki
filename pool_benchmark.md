@@ -222,7 +222,16 @@ The communication between producer and consumer is done via queue.
 * memory allocation
 
   **N=30 and M=1**
-![https://github.com/EVaillant/toolsbox/blob/master/tests/results/perf_object_pool_01/alloc_30_1_global.png|alt=octocat](ddd)
+
+<p align="center">
+  <img src="https://github.com/EVaillant/toolsbox/blob/master/tests/results/perf_object_pool_01/alloc_30_1_global.png?raw=true" alt="How allocation is done in less ... micro sec ?"/>
+</p>
+
+
+<p align="center">
+  <img src="https://github.com/EVaillant/toolsbox/blob/master/tests/results/perf_object_pool_01/alloc_30_1_zoom.png?raw=true" alt="How allocation is done in less ... micro sec ? (zoom on 0 - 55 micro)"/>
+</p>
+
 * memory free
 
 # Result by implementation 
