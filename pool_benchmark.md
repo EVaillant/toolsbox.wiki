@@ -217,6 +217,14 @@ The communication between producer and consumer is done via queue.
 
   _segment tree_ is full lockfree (acquire / release) and support multi acquire and release in same time.
 
+# Comparaison
+
+* memory allocation
+
+  ** N=30 and M=1 **
+
+* memory free
+
 # Result by implementation 
 
 * none
@@ -350,11 +358,6 @@ The communication between producer and consumer is done via queue.
 30 | 1 |           0 |        3611 | 0
 15 | 15|           0 |         611 | 0
  1 | 30|           0 |        1099 | 0
-
-# Comparaison
-
-# memory allocation
-# memory free
 
 # Conclusion
 # Links
