@@ -1,9 +1,10 @@
 # Test case
 
 It is a basic producer/consumer test. There are : 
-* N thread(s) create item with object pool
-* M thread(s) release item
-The communication between producer and consumer is done via queue.
+* N thread(s) create item with object pool,
+* M thread(s) release item.
+
+The communication between producer and consumer is done via queue and item size is 10240 octets.
 
 # What is measured ?
 
@@ -205,13 +206,13 @@ The communication between producer and consumer is done via queue.
 
 # Comparaison
 
-## Which value of N and M ?
+## Variables
 
- N | M 
----| ---
-1  | 30
-30 |  1
-15 | 15
+Nb producer (N) | Nb consumer (M)
+----------------| ---------------
+1               | 30
+30              |  1
+15              | 15
 
 ## Which computer ?
 
@@ -224,35 +225,35 @@ The communication between producer and consumer is done via queue.
 
 ### N=30 and M=1
 
-algorithm  | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
------------|----------------------|---------------------|----------------------|-----------------
-none       |               100000 |               10240 |                40601 | 0
-mutex+list |               100000 |               10240 |                34768 | 2636101
-linear     |               100000 |               10240 |                 6607 | 50368
-tree (old) |               100000 |               10240 |                 4108 | 5153856
-tree (new) |               100000 |               10240 |                 3879 | 309696
+algorithm  | Nb Items by Producer | Time to process (Ms) | Nb items in pool
+-----------|----------------------|----------------------|-----------------
+none       |               100000 |                40601 | 0
+mutex+list |               100000 |                34768 | 2636101
+linear     |               100000 |                 6607 | 50368
+tree (old) |               100000 |                 4108 | 5153856
+tree (new) |               100000 |                 3879 | 309696
 
 
 ### N=15 and M=15
 
-algorithm  | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
------------|----------------------|---------------------|----------------------|-----------------
-none       |               100000 |               10240 |                 3402 | 0
-mutex+list |               100000 |               10240 |                 2737 | 284
-linear     |               100000 |               10240 |                 2332 | 2176
-tree (old) |               100000 |               10240 |                 2285 | 4160
-tree (new) |               100000 |               10240 |                 2269 | 2880
+algorithm  | Nb Items by Producer | Time to process (Ms) | Nb items in pool
+-----------|----------------------|----------------------|-----------------
+none       |               100000 |                 3402 | 0
+mutex+list |               100000 |                 2737 | 284
+linear     |               100000 |                 2332 | 2176
+tree (old) |               100000 |                 2285 | 4160
+tree (new) |               100000 |                 2269 | 2880
 
 
 ### N=1 and M=30
 
-algorithm  | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
------------|----------------------|---------------------|----------------------|-----------------
-none       |               100000 |               10240 |                 2029 | 0
-mutex+list |               100000 |               10240 |                 2058 | 13
-linear     |               100000 |               10240 |                 1905 | 64
-tree (old) |               100000 |               10240 |                 1970 | 64
-tree (new) |               100000 |               10240 |                 2011 | 64
+algorithm  | Nb Items by Producer | Time to process (Ms) | Nb items in pool
+-----------|----------------------|----------------------|-----------------
+none       |               100000 |                 2029 | 0
+mutex+list |               100000 |                 2058 | 13
+linear     |               100000 |                 1905 | 64
+tree (old) |               100000 |                 1970 | 64
+tree (new) |               100000 |                 2011 | 64
 
 ## memory allocation
 
