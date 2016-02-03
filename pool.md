@@ -1,6 +1,6 @@
 # Hello world
 
-```
+```c++
 # include <toolsbox/pool/object_pool.hpp>
 
 struct Data
