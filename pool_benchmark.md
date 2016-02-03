@@ -85,7 +85,137 @@ The communication between producer and consumer is done via queue.
   
   _segment linear_ is full lockfree (acquire / release) and support multi acquire and release in same time.
  
-* segment tree (old and v2)
+* segment tree (old and v2) : it is very closed to _segment linear_ is is a tree of segment
+
+  ```c++
+  struct node
+  {
+    segment segment_;
+    node*   childs_[64];
+  };
+
+  node root_
+
+  ptr acquire( ARGS ... args)
+  {
+    return acquire_(root_, args...);
+  }
+
+  ptr acquire_(node &n, ARGS ... args)
+  {
+    void* data = n.segment_.acquire();
+    if(data)
+    {
+      return create_ptr_(data, args...);
+    }
+    else
+    {
+      node* next = find_next_child_(n);
+      return acquire_(*next, args...);
+    }    
+  }
+  ```
+
+  the main difference between the two version if _segment tree_ is the predicate to find the best child :
+  * old version, it is sequential 
+
+  ```c++
+
+  struct node
+  {
+    segment segment_;
+    node*   childs_[64];
+    int     last_acquire_id_; // value 0 <-> 63
+  };
+
+  node* find_next_child_(node& n)
+  {
+     int id = n.last_acquire_id_;
+     n.last_acquire_id_ = (n.last_acquire_id_ + 1) % 64;
+     if(!n.child_[id])
+     {
+       n.child_[id] = new node();
+     }
+     return n.child_[id];
+  }
+
+  ```
+
+  * new version, the predicate try to find child with free element(s) otherwise child with minimum child
+
+  ```c++
+
+  struct node
+  {
+    segment segment_;
+    node*   childs_[64];
+
+    // return nb free item on the segment + nb free element on each child
+    int size() 
+    {
+      int ret = segment_.size();
+      for(node* child : childs_)
+      {
+        if(child) {ret += child->size();}
+      }
+      return ret;
+    }
+
+    // return nb childs
+    int get_nb_child()
+    {
+      int ret = 0;
+      for(node* child : childs_)
+      {
+        if(child) {ret += 1 + child->get_nb_child();}
+      }
+      return ret;
+    }
+  };
+
+  node* find_next_child_(node& n)
+  {
+     for(node* child : n.childs_)
+     {
+       if(child && (child -> size() != 0))
+       {
+          return child;
+       }
+     }
+
+     int id = 0;
+     int id_min = 0;
+     int nb_min_child = +inf;
+     for(node* child : n.childs_)
+     {
+       if(child)
+       {
+         int nb_child = child.get_nb_child();
+         if(nb_child < nb_min_child)
+         {
+           id_min       = id;
+           nb_min_child = nb_child ;
+         }
+       }
+       else
+       {
+         id_min       = id;
+         nb_min_child = 0;
+       }
+       ++id;
+     }
+
+     node *& next = n.childs_[id];
+     if(!next)
+     {
+       next = new node();
+     }
+     return next;
+  }
+
+  ```
+
+  _segment tree_ is full lockfree (acquire / release) and support multi acquire and release in same time.
 
 # Result by implementation 
 
