@@ -1,32 +1,18 @@
 # Test case
+
 It is a basic producer/consumer test. There are : 
 * N thread(s) create item with object pool
 * M thread(s) release item
 The communication between producer and consumer is done via queue.
 
-## Which value of N and M ?
-
- N | M 
----| ---
-1  | 30
-30 |  1
-15 | 15
-
-## What is measured ?
+# What is measured ?
 
 * item's allocation (min/max/avg)
 * item's release (min/max/avg)
 * time to process the benchmark
 * memory
 
-## Which computer ?
-
-* linux (Red Hat 6.7)
-* g++ (4.8.2-15)
-* 2 processors (_Intel(R) Xeon(R) CPU E5-2667 v2 @ 3.30GHz_) 8 cores
-* 32 Go memory
-
-# Implementation
+# Algorithm
 
 * none : acquire call new and when object is not need it is destroyed  
 * mutex + list : a list of free objects is created protected by a mutex
@@ -219,154 +205,122 @@ The communication between producer and consumer is done via queue.
 
 # Comparaison
 
-* memory allocation
+## Which value of N and M ?
 
-  **N=30 and M=1**
+ N | M 
+---| ---
+1  | 30
+30 |  1
+15 | 15
 
-<p align="center">
-  <img src="https://github.com/EVaillant/toolsbox/blob/master/tests/results/perf_object_pool_01/alloc_30_1_global.png?raw=true" alt="How allocation is done in less ... micro sec ?"/>
-</p>
+## Which computer ?
 
+* linux (Red Hat 6.7)
+* g++ (4.8.2-15)
+* 2 processors (_Intel(R) Xeon(R) CPU E5-2667 v2 @ 3.30GHz_) 8 cores
+* 32 Go memory
 
-<p align="center">
-  <img src="https://github.com/EVaillant/toolsbox/blob/master/tests/results/perf_object_pool_01/alloc_30_1_zoom.png?raw=true" alt="How allocation is done in less ... micro sec ? (zoom on 0 - 55 micro)"/>
-</p>
+## global
 
-* memory free
+### N=30 and M=1
 
-# Result by implementation 
-
-* none
-
-  **global**
-
- N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
----|---|----------------------|---------------------|----------------------|--------------------
-30 | 1 |               100000 |               10240 |                40601 | 0
-15 | 15|               100000 |               10240 |                3402  | 0
- 1 | 30|               100000 |               10240 |                2029  | 0
-
-  **memory allocation**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |       13921 | 373
-15 | 15|           0 |      172928 | 3
- 1 | 30|           0 |        2036 | 2
-
-  **memory free**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |       13921 | 373
-15 | 15|           0 |      172928 | 3
- 1 | 30|           0 |        2036 | 2
-
- 
-* mutex + list
-
-  **global**
-
- N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
----|---|----------------------|---------------------|----------------------|--------------------
-30 | 1 |               100000 |               10240 |                34768 | 2636101
-15 | 15|               100000 |               10240 |                 2737 | 284
- 1 | 30|               100000 |               10240 |                 2058 | 13
-
-  **memory allocation**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |       16841 | 332
-15 | 15|           0 |       14559 | 13
- 1 | 30|           0 |       22725 | 4
-
-  **memory free**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |       11659 | 11
-15 | 15|           0 |       11843 | 11
- 1 | 30|           0 |        1615 | 5
-
-* segment linear
-
-  **global**
-
- N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
----|---|----------------------|---------------------|----------------------|--------------------
-30 | 1 |               100000 |               10240 |                 6607 | 50368
-15 | 15|               100000 |               10240 |                 2332 | 2176
- 1 | 30|               100000 |               10240 |                 1905 | 64
-
-  **memory allocation**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |       12125 | 33
-15 | 15|           0 |         656 | 1
- 1 | 30|           0 |        2955 | 0
-
-  **memory free**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |          16 | 0
-15 | 15|           0 |         840 | 0
- 1 | 30|           0 |          89 | 0
-
-* segment tree (old)
-
-  **global**
-
- N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
----|---|----------------------|---------------------|----------------------|--------------------
-30 | 1 |               100000 |               10240 |                 4108 | 5153856
-15 | 15|               100000 |               10240 |                 2285 | 4160
- 1 | 30|               100000 |               10240 |                 1970 | 64
-
-  **memory allocation**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |       12726 | 23
-15 | 15|           0 |         657 | 0
- 1 | 30|           0 |        1307 | 0
-
-  **memory free**
-
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |         667 | 0
-15 | 15|           0 |         840 | 0
- 1 | 30|           0 |        1307 | 0
-
-* segment tree (v2)
+algorithm  | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+-----------|----------------------|---------------------|----------------------|-----------------
+none       |               100000 |               10240 |                40601 | 0
+mutex+list |               100000 |               10240 |                34768 | 2636101
+linear     |               100000 |               10240 |                 6607 | 50368
+tree (old) |               100000 |               10240 |                 4108 | 5153856
+tree (new) |               100000 |               10240 |                 4108 | 5153856
 
 
-  **global**
+### N=15 and M=15
 
- N | M | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
----|---|----------------------|---------------------|----------------------|--------------------
-30 | 1 |               100000 |               10240 |                 3879 | 309696
-15 | 15|               100000 |               10240 |                 2269 | 2880
- 1 | 30|               100000 |               10240 |                 2011 | 64
+algorithm  | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+-----------|----------------------|---------------------|----------------------|-----------------
+none       |               100000 |               10240 |                3402  | 0
+mutex+list |               100000 |               10240 |                 2737 | 284
+linear     |               100000 |               10240 |                 2332 | 2176
+tree (old) |               100000 |               10240 |                 2285 | 4160
+tree (new) |               100000 |               10240 |                 2269 | 2880
 
-  **memory allocation**
 
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |       14984 | 14
-15 | 15|           0 |         554 | 1
- 1 | 30|           0 |        1099 | 0
+### N=1 and M=30
 
-  **memory free**
+algorithm  | Nb Items by Producer | Sizeof item (octet) | Time to process (Ms) | Nb items in pool
+-----------|----------------------|---------------------|----------------------|-----------------
+none       |               100000 |               10240 |                 2029 | 0
+mutex+list |               100000 |               10240 |                 2058 | 13
+linear     |               100000 |               10240 |                 1905 | 64
+tree (old) |               100000 |               10240 |                 1970 | 64
+tree (new) |               100000 |               10240 |                 2011 | 64
 
- N | M | Min (micro) | Max (micro) | Avg (Micro)
----|---|-------------|-------------|------------
-30 | 1 |           0 |        3611 | 0
-15 | 15|           0 |         611 | 0
- 1 | 30|           0 |        1099 | 0
+## memory allocation
+
+### N=30 and M=1
+
+algorithm  | Min (micro) | Max (micro) | Avg (Micro)
+-----------|-------------|-------------|------------
+none       |           0 |       13921 | 373
+mutex+list |           0 |       16841 | 332
+linear     |           0 |       12125 | 33
+tree (old) |           0 |       12726 | 23
+tree (new) |           0 |       14984 | 14
+
+![How allocation is done in less ... micro sec ?](https://github.com/EVaillant/toolsbox/blob/master/tests/results/perf_object_pool_01/alloc_30_1_global.png?raw=true)
+
+![How allocation is done in less ... micro sec ? (zoom on 0 - 55 micro)](https://github.com/EVaillant/toolsbox/blob/master/tests/results/perf_object_pool_01/alloc_30_1_zoom.png?raw=true)
+
+### N=15 and M=15
+
+algorithm  | Min (micro) | Max (micro) | Avg (Micro)
+-----------|-------------|-------------|------------
+none       |           0 |      172928 | 3
+mutex+list |           0 |       14559 | 13
+linear     |           0 |         656 | 1
+tree (old) |           0 |         657 | 0
+tree (new) |           0 |         554 | 1
+
+### N=1 and M=30
+
+algorithm  | Min (micro) | Max (micro) | Avg (Micro)
+-----------|-------------|-------------|------------
+none       |           0 |        2036 | 2
+mutex+list |           0 |       22725 | 4
+linear     |           0 |        2955 | 0
+tree (old) |           0 |        1307 | 0
+tree (new) |           0 |        1099 | 0
+
+## memory free
+
+### N=30 and M=1
+
+algorithm  | Min (micro) | Max (micro) | Avg (Micro)
+-----------|-------------|-------------|------------
+none       |           0 |       13921 | 373
+mutex+list |           0 |       11659 | 11
+linear     |           0 |          16 | 0
+tree (old) |           0 |         667 | 0
+tree (new) |           0 |        3611 | 0
+
+### N=15 and M=15
+
+algorithm  | Min (micro) | Max (micro) | Avg (Micro)
+-----------|-------------|-------------|------------
+none       |           0 |      172928 | 3
+mutex+list |           0 |       11843 | 11
+linear     |           0 |         840 | 0
+tree (old) |           0 |         840 | 0
+tree (new) |           0 |         611 | 0
+
+### N=1 and M=30
+
+algorithm  | Min (micro) | Max (micro) | Avg (Micro)
+-----------|-------------|-------------|------------
+none       |           0 |        2036 | 2
+mutex+list |           0 |        1615 | 5
+linear     |           0 |          89 | 0
+tree (old) |           0 |        1307 | 0
+tree (new) |           0 |        1099 | 0
 
 # Conclusion
 # Links
